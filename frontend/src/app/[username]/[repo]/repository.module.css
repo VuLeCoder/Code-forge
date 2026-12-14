@@ -3,11 +3,12 @@
   padding-block: var(--page-space);
 }
 .page > p { color: var(--muted); margin: 14px 0 24px; line-height: 1.7; }
-.repositoryTitle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 1rem; }
-.repositoryTitle h1 { min-width: 0; color: var(--text); font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 700; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.repositoryTitle a { color: var(--brand-700); font-weight: 600; }
+.repositoryTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; min-width: 0; color: var(--muted); font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.5; letter-spacing: normal; }
+.repositoryTitle h1 { min-width: 0; margin: 0; color: var(--text); font: inherit; font-weight: 600; letter-spacing: normal; overflow-wrap: anywhere; }
+.repositoryTitle a { min-width: 0; color: var(--brand-700); font: inherit; font-weight: 400; overflow-wrap: anywhere; }
 .repositoryTitle a:hover { text-decoration: underline; }
-.repositoryTitle .badge { margin-left: 4px; }
+.repositoryTitle > span[aria-hidden="true"] { flex-shrink: 0; }
+.repositoryTitle > :global(.badge) { align-self: center; flex-shrink: 0; margin-inline-start: 4px; white-space: nowrap; }
 .header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin: 8px 0 20px; }
 .header p { max-width: 76ch; margin-top: 4px; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
 .empty { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 56px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
