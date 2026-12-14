@@ -252,7 +252,7 @@
   .repositoryContent .treeList li { padding-inline: 12px; }
 }
 
-.aboutDialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.aboutDialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
 .aboutDialog::backdrop { background: rgb(0 0 0 / 55%); }
 .aboutDialogHeader { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
 .aboutDialogHeader h2 { margin: 0; font-size: 1.1rem; }

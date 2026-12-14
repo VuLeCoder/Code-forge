@@ -34,6 +34,42 @@ test('repository toolbar, push identity, file finder, about sidebar and guide', 
 });
 
 for (const theme of ['light', 'dark']) {
+  test(`description dialog stays centered and contained in ${theme}`, async ({ page }) => {
+    await page.route('**/api/v1/**', route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/api/v1/auth/me') return route.fulfill({ json: { user: { id: 'owner', username: 'alice', systemRole: 'USER', status: 'ACTIVE' } } });
+      if (path.endsWith('/branches')) return route.fulfill({ json: { branches: [] } });
+      if (path === '/api/v1/repos/alice/hello-world') return route.fulfill({ json: { repository: {
+        id: 'dialog-fixture', owner: { username: 'alice' }, name: 'hello-world', description: null,
+        visibility: 'PUBLIC', defaultBranch: 'main', storageState: 'EMPTY',
+        permissions: { canRead: true, canWrite: true, canManage: true },
+      } } });
+      return route.fulfill({ status: 404, json: {} });
+    });
+    await page.goto('/alice/hello-world');
+    await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+    const trigger = page.getByRole('button', { name: 'Chỉnh sửa mô tả', exact: true });
+    const dialog = page.getByRole('dialog', { name: 'Chỉnh sửa giới thiệu' });
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }, { width: 667, height: 320 }]) {
+      await page.setViewportSize(viewport);
+      await trigger.click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByLabel('Mô tả', { exact: true })).toBeFocused();
+      const box = (await dialog.boundingBox())!;
+      expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.y + box.height / 2 - viewport.height / 2)).toBeLessThanOrEqual(1);
+      expect(box.x).toBeGreaterThanOrEqual(15);
+      expect(box.y).toBeGreaterThanOrEqual(15);
+      expect(box.width).toBeLessThanOrEqual(viewport.width - 30);
+      expect(box.height).toBeLessThanOrEqual(viewport.height - 30);
+      await dialog.getByRole('button', { name: 'Lưu thay đổi', exact: true }).scrollIntoViewIfNeeded();
+      await expect(dialog.getByRole('button', { name: 'Lưu thay đổi', exact: true })).toBeInViewport();
+      await page.keyboard.press('Escape');
+      await expect(dialog).not.toBeVisible();
+      await expect(trigger).toBeFocused();
+    }
+  });
+
   test(`repository description popup and commit contrast in ${theme}`, async ({ page }) => {
     await page.route('**/api/v1/auth/me', route => route.fulfill({ json: { user: { id: 'owner', username: 'alice', role: 'USER' } } }));
     await page.route('**/api/v1/repos/alice/hello-world/branches*', route => route.fulfill({ json: { branches: [{ name: 'main', commitSha: 'a'.repeat(40), isDefault: true }], selectedBranch: { name: 'main', commitSha: 'a'.repeat(40), isDefault: true } } }));
